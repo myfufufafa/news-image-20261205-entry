@@ -204,7 +204,8 @@ Tidak ada peta terpisah — ruang dipakai 10 blok region; vignette
 peta Teluk (Hormuz) di feature #2.
 
 ### QC Fase 3 (rubrik internal 100 poin — self-assessment, BUKAN prediksi)
-Dinilai atas gambar final (1024x1024 JPEG, 297.504 byte):
+Dinilai atas gambar final v2 (1024x1024 JPEG, 288.929 byte, diverifikasi
+visual langsung):
 - Relevansi 19/20 — menamai "SATURDAY 5 DECEMBER 2026", 30 cerita spesifik
   ber-tanggal, lead = cerita terbesar hari itu; −1 karena lead tercetak
   23:05 UTC 4 Des (5 Des di zona waktu Asia-Pasifik — sah per RULES
@@ -212,29 +213,31 @@ Dinilai atas gambar final (1024x1024 JPEG, 297.504 byte):
 - Originalitas 14/20 — format mereplikasi pemenang 20261203/04 dengan
   sengaja (strategi benchmark); komposisi, seleksi 30 cerita, number
   strip + chart vignette adalah desain sendiri.
-- Kualitas eksekusi 18/20 — ke-30 headline terverifikasi dari riset,
-  nol duplikat, nol teks garbled, terbaca di 1024px; −2 karena label
-  "SOUTH ASIA" tidak ter-render + strip timeline UTC tidak ter-render.
+- Kualitas eksekusi 20/20 — ke-30 headline terverifikasi dari riset,
+  nol duplikat, nol teks garbled, terbaca di 1024px; SEMUA 10 label
+  region ter-render (termasuk SOUTH ASIA) + strip timeline UTC 6
+  timestamp ter-render; sumbu chart $42k kini muncul sekali (v1 ganda).
 - Kreativitas 12/15 — craft koran yang restrained; number strip +
   grid 10 region sebagai sistem, bukan hiasan.
-- Nilai komunitas 13/15 — pembaca yang ketinggalan hari itu bisa tahu
-  apa yang terjadi dari gambar saja; 10 region, 8+ bidang.
-- Presentasi 9/10 — hierarki bersih, masthead besar, rules, aksen merah;
-  −1 karena label SOUTH ASIA hilang + ilustrasi dekoratif sedikit
-  salah tempat (F-16 di samping blok UKRAINE, kamp tambang di samping
-  MIDDLE EAST).
-- TOTAL: 85/100 — lolos target minimal 85 (pas).
-- Cacat yang diketahui (jujur, tidak disembunyikan): (a) label SOUTH ASIA
-  hilang — 2x edit gambar gagal menambahkannya, generator mengembalikan
-  gambar nyaris identik tanpa label; 3 cerita blok itu tetap tampil dan
-  terbaca; (b) strip timeline UTC (6 timestamp) tidak ter-render —
-  sistem waktu dibawa oleh tanggal masthead + lead ber-waktu; (c) label
-  sumbu chart "$42k" muncul dua kali (axis, bukan kesalahan fakta).
+- Nilai komunitas 14/15 — pembaca yang ketinggalan hari itu bisa tahu
+  apa yang terjadi dari gambar saja; 10 region, 8+ bidang, plus strip
+  timeline UTC yang memetakan urutan hari itu.
+- Presentasi 10/10 — hierarki bersih, masthead besar, rules, aksen merah;
+  keempat vignette kini di samping blok yang cocok (F-16 di MIDDLE EAST,
+  kamp tambang di SOUTH ASIA, skyline Kyiv di UKRAINE, kotak suara di
+  AFRICA).
+- TOTAL: 89/100 — di atas target minimal 85.
+- Rebuild v2 (5 Des): memperbaiki dua cacat v1 yang terdokumentasi —
+  (a) label SOUTH ASIA kini ter-render, (b) strip timeline UTC kini
+  ter-render dengan 6 timestamp; (c) label sumbu chart "$42k" ganda
+  diperbaiki. Gambar v2 diregenerasi penuh (bukan edit) lalu di-downscale
+  1600→1024 LANCZOS; hasil akhir dibaca dan diverifikasi visual sebelum
+  commit.
 
 ## G. Verifikasi pra-submit (checklist)
 
 - [x] Entry memenuhi gate RULES.txt (panjang/format/media) — JPEG 1024x1024, 297.504 byte ≤ 1 MiB
-- [x] main.py 2× byte-identik (sha256: e48e45b133ae953652b865dd4549eac166bda9af723bd2972ac82a5bd74a9a6d)
+- [x] main.py 2× byte-identik (sha256: 4e32d1c764ed903944ba8854502a03b1a2d4da24f244b6f48b813d482798df9c) — rebuild v2, 5 Des 09:18 WIB
 - [x] Revisi via edit (main.py + BRIEF.md direvisi lewat edit setelah tulis pertama)
 - [ ] Kit check lolos (transcripts_present + transcripts_witnessed bila ada; thinking_reproduces ≥30%)
 - [x] `git status` bersih, tanpa file kit ter-commit

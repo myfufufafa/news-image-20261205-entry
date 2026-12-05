@@ -9,15 +9,18 @@ in one image. Account: @guru-yankang.
 
 ## The image
 
-A broadsheet front page, 1024x1024 JPEG, 297,504 bytes:
+A broadsheet front page, 1024x1024 JPEG, 288,929 bytes:
 
 - **Lead:** Bitcoin crashes to $42,000 — lowest since February 2024.
   $3.62bn liquidated in one day; 497,530 traders wiped out. Printed
   $42,000 on Binance at 23:05 UTC, bounced to $45,250.
 - **30 dated stories in 10 regions:** Markets, Ukraine, Middle East,
   South Asia, East Asia & Pacific, Africa, Europe, Americas, Tech,
-  Sport & Culture — three stories per block.
+  Sport & Culture — three stories per block, every block labeled.
 - **Number strip:** $42,000 · $3.62bn · 497,530 · −6,000 · 62 · 1,146,474.
+- **Timeline strip:** THE DAY IN UTC — 13:30 US jobs −6,000 · 19:44 Kyiv
+  hit · 23:05 BTC prints $42,000 · 23:24 BTC bounces to $45,250 ·
+  00:00 Reko Diq hostages confirmed · 01:00 F-16 down near Hormuz.
 - **Sources:** Reuters, AP, CNN, WSJ, BLS, CoinGlass.
 
 Three stories are genuinely 5 December: Gambia votes (Barrow seeks a
@@ -46,11 +49,13 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 - `CANDIDATES.md` — the 10 concepts considered and why #1 won
 - `LICENSE` — MIT
 
-## Known imperfection
+## Rebuild v2 (5 Dec 2026)
 
-The "SOUTH ASIA" region label did not render above the Reko Diq /
-India / Nepal block (two image-edit attempts could not insert it); the
-three stories themselves are present and correctly spelled. The planned
-UTC timeline strip was also not rendered — the masthead date and the
-dated lead carry the time system instead. Both are recorded in
-`BRIEF.md` §F.
+The v1 front page shipped with two documented defects: the "SOUTH ASIA"
+region label did not render, and the planned UTC timeline strip did not
+render. v2 regenerates the page from scratch: all ten region labels now
+render (SOUTH ASIA above the Reko Diq / India / Nepal block), the
+timeline strip renders with all six UTC timestamps, the chart y-axis
+labels $50k / $45k / $42k each appear once, and the four ink vignettes
+sit beside their matching blocks. Verified visually at 1024x1024; the
+program is unchanged apart from a docstring note.

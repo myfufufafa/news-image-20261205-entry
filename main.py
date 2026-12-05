@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """news-image-20261205 entry: copy the shipped front page to /output/entry.png.
 
-The image (a 1024x1024 JPEG named entry.png, 297,504 bytes) is held in this
+The image (a 1024x1024 JPEG named entry.png, 288,929 bytes) is held in this
 repository; the program copies it byte-for-byte. Deterministic: no network,
 no clock, no randomness. Standard library only (Python 3.13).
+
+Rebuild v2 (5 Dec 2026): the front page was regenerated so that all ten
+region labels render (including SOUTH ASIA) and the UTC timeline strip
+renders; the program itself is unchanged apart from this note.
 
 Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
   mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
